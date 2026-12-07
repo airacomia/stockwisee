@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b2260">
+<title>StockWise | Hardware Store Manager</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<section id="loginPage" class="login-page">
+  <div class="login-decoration decoration-one"></div>
+  <div class="login-decoration decoration-two"></div>
+
+  <div class="login-card">
+    <div class="login-brand">
+      <img src="logo.png" alt="Hardware Shop logo" class="login-logo-img">
+      <h1>Stock<span>Wise</span></h1>
+      <p>HARDWARE STORE MANAGEMENT</p>
+    </div>
+
+    <div class="login-heading">
+      <h2>Welcome Back!</h2>
+      <p>Sign in to manage your store efficiently.</p>
+    </div>
+
+    <form id="loginForm">
+      <div class="login-field">
+        <label for="loginUsername">Username</label>
+        <div class="login-input-wrap">
+          <span>👤</span>
+          <input
+            type="text"
+            id="loginUsername"
+            placeholder="Enter your username"
+            required
+          >
+        </div>
+      </div>
+
+      <div class="login-field">
+        <label for="loginPassword">Password</label>
+        <div class="login-input-wrap">
+          <span>🔒</span>
+          <input
+            type="password"
+            id="loginPassword"
+            placeholder="Enter your password"
+            required
+          >
+        </div>
+      </div>
+
+      <p id="loginError"></p>
+
+      <button type="submit" class="login-button">
+        Sign In <span>→</span>
+      </button>
+    </form>
+
+    <div class="login-footer">
+      <span class="status-dot"></span>
+      Your store management starts here
+    </div>
+  </div>
+
+  <p class="login-copyright">
+    © 2026 StockWise. Hardware Store Manager.
+  </p>
+</section>
+
+<div class="layout hidden" id="mainLayout">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">
+        <img src="logo.png" alt="Hardware Shop logo">
+      </div>
+    </div>
+
+    <div class="nav-label">WORKSPACE</div>
+    <nav id="nav" aria-label="Main navigation"></nav>
+
+    <div class="footnote sidebar-note">
+      Inventory • Sales • Demand insights
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">Inventory monitoring system</div>
+        <h2>Hardware Store Overview</h2>
+      </div>
+
+      <div class="profile">
+        <div class="avatar">HW</div>
+        <span>Store Administrator</span>
+        <button class="b sm" onclick="logout()">Logout</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="hero-tag">Welcome to StockWise</div>
+        <h2>Manage your stock with confidence.</h2>
+        <p>
+          Track products, record sales and stock movements,
+          monitor low inventory, and use demand insights to
+          plan restocking for your hardware store.
+        </p>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <img src="logo.png" alt="">
+      </div>
+    </section>
+
+    <section id="app" aria-live="polite"></section>
+
+    <p class="footnote">
+      Demo data is stored in this browser using local storage.
+      Use Reports to export data or print a report.
+    </p>
+  </main>
+</div>
+
+<dialog id="m"></dialog>
+
+<script src="stockwise.js"></script>
+<script src="notify.js"></script>
+
+<script>
+
+(function () {
+  var LOGO = "data:image/png;base64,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";
+
+  document.querySelectorAll('img[src="logo.png"]').forEach(function (img) {
+    img.src = LOGO;
+  });
+
+  document.querySelectorAll('link[rel="icon"]').forEach(function (l) {
+    l.href = LOGO;
+  });
+})();
+</script>
+
+</body>
+</html>
